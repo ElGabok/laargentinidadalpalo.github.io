@@ -1,23 +1,24 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buscador Minimalista</title>
+<title>LA ARGENTINIDAD AL PALO</title>
 
 <style>
 :root{
-    --amarillo: #FFD84D;
-    --dorado: #D4AF37;
-    --hueso: #F8F4E8;
-    --blanco: #FFFFFF;
+    --amarillo:#FFD84D;
+    --dorado:#D4AF37;
+    --hueso:#F8F4E8;
+    --blanco:#FFFFFF;
 }
 
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Segoe UI', sans-serif;
+    font-family:'Segoe UI',sans-serif;
 }
 
 body{
@@ -25,15 +26,10 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    background:linear-gradient(
-        135deg,
-        var(--hueso),
-        var(--blanco)
-    );
+    background:linear-gradient(135deg,var(--hueso),var(--blanco));
     overflow:hidden;
 }
 
-/* Brillos decorativos */
 body::before,
 body::after{
     content:"";
@@ -59,19 +55,103 @@ body::after{
     right:-80px;
 }
 
+/* INTRO */
+
+.intro-screen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(
+        135deg,
+        var(--hueso),
+        var(--blanco)
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    animation:introFadeOut 3s forwards;
+}
+
+.intro-text{
+    font-size:clamp(2rem,6vw,5rem);
+    font-weight:900;
+    letter-spacing:8px;
+    color:var(--dorado);
+    text-align:center;
+    padding:20px;
+    animation:introZoom 2.5s ease;
+    text-shadow:
+        0 0 20px rgba(255,216,77,.7),
+        0 0 50px rgba(212,175,55,.5);
+}
+
+@keyframes introZoom{
+    0%{
+        opacity:0;
+        transform:scale(.2) rotate(-5deg);
+        filter:blur(20px);
+    }
+
+    40%{
+        opacity:1;
+        transform:scale(1.2);
+        filter:blur(0);
+    }
+
+    70%{
+        transform:scale(1);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes introFadeOut{
+    0%,80%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+    }
+}
+
+/* CONTENIDO */
+
 .container{
     position:relative;
     z-index:1;
     text-align:center;
-    animation:fadeIn 1.2s ease;
+    opacity:0;
+    animation:contentAppear 1.2s ease 2.8s forwards;
+}
+
+@keyframes contentAppear{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 h1{
     color:var(--dorado);
     margin-bottom:25px;
-    font-size:2.5rem;
-    font-weight:300;
-    letter-spacing:2px;
+    font-size:3rem;
+    font-weight:800;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    text-shadow:
+        0 0 10px rgba(212,175,55,.3),
+        0 0 30px rgba(255,216,77,.2);
 }
 
 .search-box{
@@ -85,19 +165,17 @@ h1{
     border:none;
     outline:none;
     border-radius:60px;
-    background:rgba(255,255,255,.8);
+    background:rgba(255,255,255,.85);
     backdrop-filter:blur(10px);
     font-size:1.1rem;
     color:#444;
-    box-shadow:
-        0 8px 30px rgba(0,0,0,.08);
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
     transition:.35s ease;
 }
 
 .search-input:focus{
     transform:translateY(-2px);
-    box-shadow:
-        0 12px 35px rgba(212,175,55,.25);
+    box-shadow:0 12px 35px rgba(212,175,55,.25);
 }
 
 .search-input::placeholder{
@@ -133,35 +211,46 @@ h1{
     transform:translateY(-50%) scale(.95);
 }
 
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(20px);
+@media(max-width:768px){
+
+    h1{
+        font-size:2rem;
+        letter-spacing:2px;
     }
-    to{
-        opacity:1;
-        transform:translateY(0);
+
+    .search-input{
+        padding:18px 60px 18px 20px;
+        font-size:1rem;
     }
 }
 </style>
 </head>
 <body>
 
+<div class="intro-screen">
+    <div class="intro-text">
+        LA ARGENTINIDAD AL PALO
+    </div>
+</div>
+
 <div class="container">
-    <h1>Buscar</h1>
+
+    <h1>LA ARGENTINIDAD AL PALO</h1>
 
     <div class="search-box">
         <input
             type="text"
             class="search-input"
-            placeholder="Escribe aquí..."
+            placeholder="¿Qué querés buscar?"
         >
 
         <button class="search-btn">
             🔍
         </button>
     </div>
+
 </div>
 
 </body>
 </html>
+```
