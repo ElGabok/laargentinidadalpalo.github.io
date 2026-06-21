@@ -1,5 +1,5 @@
-```html
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -30,6 +30,8 @@ body{
     overflow:hidden;
 }
 
+/* Brillos decorativos */
+
 body::before,
 body::after{
     content:"";
@@ -55,7 +57,7 @@ body::after{
     right:-80px;
 }
 
-/* INTRO */
+/* Pantalla de introducción */
 
 .intro-screen{
     position:fixed;
@@ -120,7 +122,7 @@ body::after{
     }
 }
 
-/* CONTENIDO */
+/* Contenido principal */
 
 .container{
     position:relative;
@@ -142,9 +144,9 @@ body::after{
     }
 }
 
-h1{
+.main-title{
     color:var(--dorado);
-    margin-bottom:25px;
+    margin-bottom:10px;
     font-size:3rem;
     font-weight:800;
     letter-spacing:4px;
@@ -153,6 +155,16 @@ h1{
         0 0 10px rgba(212,175,55,.3),
         0 0 30px rgba(255,216,77,.2);
 }
+
+.subtitle{
+    color:#b99720;
+    margin-bottom:25px;
+    font-size:2rem;
+    font-weight:300;
+    letter-spacing:2px;
+}
+
+/* Barra de búsqueda */
 
 .search-box{
     position:relative;
@@ -213,9 +225,13 @@ h1{
 
 @media(max-width:768px){
 
-    h1{
+    .main-title{
         font-size:2rem;
         letter-spacing:2px;
+    }
+
+    .subtitle{
+        font-size:1.5rem;
     }
 
     .search-input{
@@ -224,6 +240,7 @@ h1{
     }
 }
 </style>
+
 </head>
 <body>
 
@@ -235,22 +252,31 @@ h1{
 
 <div class="container">
 
-    <h1>LA ARGENTINIDAD AL PALO</h1>
+```
+<h1 class="main-title">
+    LA ARGENTINIDAD AL PALO
+</h1>
 
-    <div class="search-box">
-        <input
-            type="text"
-            class="search-input"
-            placeholder="¿Qué querés buscar?"
-        >
+<h2 class="subtitle">
+    Buscar
+</h2>
 
-        <button class="search-btn">
-            🔍
-        </button>
-    </div>
+<div class="search-box">
+
+    <input
+        type="text"
+        class="search-input"
+        placeholder="¿Qué querés buscar?"
+    >
+
+    <button class="search-btn">
+        🔍
+    </button>
+
+</div>
+```
 
 </div>
 
 </body>
 </html>
-```
